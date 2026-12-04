@@ -4,7 +4,7 @@
 
 extern SPI_HandleTypeDef hspi4;
 extern TIM_HandleTypeDef htim1;
-extern const unsigned char WeActStudiologo_160_80[];
+extern const unsigned char PobedimkaLogo_160_80[];
 
 static int32_t display_bus_init(void);
 static int32_t display_write_reg(uint8_t reg, uint8_t *data, uint32_t length);
@@ -37,7 +37,7 @@ int Display_ShowLogo(void) {
 
     if (ST7735_RegisterBusIO(&display, &display_io) != ST7735_OK ||
         ST7735_LCD_Driver.Init(&display, ST7735_FORMAT_RBG565, &context) != ST7735_OK ||
-        ST7735_LCD_Driver.DrawBitmap(&display, 0, 0, WeActStudiologo_160_80) != ST7735_OK) {
+        ST7735_LCD_Driver.DrawBitmap(&display, 0, 0, PobedimkaLogo_160_80) != ST7735_OK) {
         return -1;
     }
 
