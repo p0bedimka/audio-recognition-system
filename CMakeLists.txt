@@ -88,8 +88,7 @@ add_link_options(-T ${LINKER_SCRIPT})
 add_executable(${PROJECT_NAME}.elf ${SOURCES} ${LINKER_SCRIPT})
 
 target_compile_definitions(${PROJECT_NAME}.elf PRIVATE
-        APP_ENABLE_BUTTON=0
-        APP_ENABLE_LOG=0
+        APP_ENABLE_LOG=1
         DEBUG
         USE_PWR_LDO_SUPPLY
         USE_HAL_DRIVER

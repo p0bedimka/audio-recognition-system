@@ -438,21 +438,12 @@ static void MX_GPIO_Init(void) {
     HAL_GPIO_WritePin(LCD_CS_GPIO_Port, LCD_CS_Pin, GPIO_PIN_SET);
     HAL_GPIO_WritePin(LCD_WR_RS_GPIO_Port, LCD_WR_RS_Pin, GPIO_PIN_SET);
 
-#if APP_ENABLE_BUTTON
-    /* Светодиод LED_BLUE: управление состоянием гейта и USB. */
     GPIO_InitStruct.Pin = LED_BLUE_Pin;
     GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
     GPIO_InitStruct.Pull = GPIO_NOPULL;
     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
     HAL_GPIO_Init(LED_BLUE_GPIO_Port, &GPIO_InitStruct);
     HAL_GPIO_WritePin(LED_BLUE_GPIO_Port, LED_BLUE_Pin, GPIO_PIN_RESET);
-
-    /* Кнопка PC13 активна низким уровнем с внешней или внутренней подтяжкой. */
-    GPIO_InitStruct.Pin = GPIO_PIN_13;
-    GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING_FALLING;
-    GPIO_InitStruct.Pull = GPIO_PULLUP;
-    HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
-#endif
 
     /* USER CODE BEGIN MX_GPIO_Init_2 */
 

@@ -10,9 +10,6 @@
 #if APP_ENABLE_LOG
 #include "log.h"
 #endif
-#if APP_ENABLE_BUTTON
-#include "ctrl.h"
-#endif
 #include "main.h"
 #include "FreeRTOS.h"
 #include "cmsis_os2.h"
@@ -29,20 +26,6 @@ static const osThreadAttr_t audioTaskAttributes = {
     .stack_size = sizeof(audioTaskStack),
     .priority   = osPriorityAboveNormal,
 };
-
-#if APP_ENABLE_BUTTON
-static osThreadId_t ctrlTaskHandle;
-static StaticTask_t ctrlTaskControl;
-static uint32_t ctrlTaskStack[512U];
-static const osThreadAttr_t ctrlTaskAttributes = {
-    .name       = "CtrlTask",
-    .cb_mem     = &ctrlTaskControl,
-    .cb_size    = sizeof(ctrlTaskControl),
-    .stack_mem  = ctrlTaskStack,
-    .stack_size = sizeof(ctrlTaskStack),
-    .priority   = osPriorityNormal,
-};
-#endif
 
 #if APP_ENABLE_LOG
 static osThreadId_t logTaskHandle;
@@ -67,24 +50,15 @@ void App_Init(void) {
 #if APP_ENABLE_LOG
     Log_Init();
 #endif
-#if APP_ENABLE_BUTTON
-    Ctrl_Init();
-#endif
 }
 
 void App_Run(void) {
     audioTaskHandle = osThreadNew(StartAudioTask, NULL, &audioTaskAttributes);
-#if APP_ENABLE_BUTTON
-    ctrlTaskHandle = osThreadNew(StartCtrlTask, NULL, &ctrlTaskAttributes);
-#endif
 #if APP_ENABLE_LOG
     logTaskHandle = osThreadNew(StartLogTask, NULL, &logTaskAttributes);
 #endif
 
     if (audioTaskHandle == NULL
-#if APP_ENABLE_BUTTON
-        || ctrlTaskHandle == NULL
-#endif
 #if APP_ENABLE_LOG
         || logTaskHandle == NULL
 #endif

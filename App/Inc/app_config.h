@@ -3,9 +3,6 @@
 
 #include <stdint.h>
 
-#ifndef APP_ENABLE_BUTTON
-#define APP_ENABLE_BUTTON          0
-#endif
 #ifndef APP_ENABLE_LOG
 #define APP_ENABLE_LOG             1
 #endif
@@ -23,8 +20,6 @@
 #define APP_USB_ELASTIC_TARGET     64U
 #define APP_USB_SLIP_LOW           32U
 #define APP_USB_SLIP_HIGH          96U
-#define APP_BTN_DEBOUNCE_MS        25U
-#define APP_FADE_MS                5U
 #define APP_LOG_BAUD               1000000U
 #define APP_LOG_RING_SIZE          8192U
 #define APP_USB_TASK_PERIOD_MS     1U
