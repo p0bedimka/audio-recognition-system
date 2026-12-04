@@ -49,8 +49,10 @@ DFSDM_Filter_HandleTypeDef hdfsdm1_filter0;
 DFSDM_Channel_HandleTypeDef hdfsdm1_channel0;
 DMA_HandleTypeDef hdma_dfsdm1_flt0;
 
+#if APP_ENABLE_LOG
 UART_HandleTypeDef huart2;
 DMA_HandleTypeDef hdma_usart2_tx;
+#endif
 
 /* USER CODE BEGIN PV */
 
@@ -352,11 +354,13 @@ static void MX_GPIO_Init(void) {
     /* USER CODE END MX_GPIO_Init_1 */
 
     /* GPIO Ports Clock Enable */
-    __HAL_RCC_GPIOE_CLK_ENABLE();
     __HAL_RCC_GPIOC_CLK_ENABLE();
     __HAL_RCC_GPIOH_CLK_ENABLE();
     __HAL_RCC_GPIOB_CLK_ENABLE();
     __HAL_RCC_GPIOA_CLK_ENABLE();
+
+#if APP_ENABLE_BUTTON
+    __HAL_RCC_GPIOE_CLK_ENABLE();
 
     /* Светодиод LED_BLUE: управление состоянием гейта и USB. */
     GPIO_InitStruct.Pin = LED_BLUE_Pin;
@@ -371,6 +375,7 @@ static void MX_GPIO_Init(void) {
     GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING_FALLING;
     GPIO_InitStruct.Pull = GPIO_PULLUP;
     HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
+#endif
 
     /* USER CODE BEGIN MX_GPIO_Init_2 */
 

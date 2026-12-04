@@ -1,5 +1,6 @@
-#include "log.h"
 #include "app_config.h"
+#if APP_ENABLE_LOG
+#include "log.h"
 #include "main.h"
 #include "FreeRTOS.h"
 #include "cmsis_os2.h"
@@ -199,3 +200,4 @@ void Log_Write(const char *text) {
 uint32_t Log_GetDroppedCount(void) {
     return log_dropped;
 }
+#endif

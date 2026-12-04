@@ -19,11 +19,14 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "app_config.h"
 /* USER CODE BEGIN Includes */
 
 /* USER CODE END Includes */
 extern DMA_HandleTypeDef hdma_dfsdm1_flt0;
+#if APP_ENABLE_LOG
 extern DMA_HandleTypeDef hdma_usart2_tx;
+#endif
 
 /* Private typedef -----------------------------------------------------------*/
 /* USER CODE BEGIN TD */
@@ -314,6 +317,7 @@ void HAL_DFSDM_ChannelMspDeInit(DFSDM_Channel_HandleTypeDef *hdfsdm_channel) {
   * @param huart: UART handle pointer
   * @retval None
   */
+#if APP_ENABLE_LOG
 void HAL_UART_MspInit(UART_HandleTypeDef *huart) {
     GPIO_InitTypeDef GPIO_InitStruct = {0};
     RCC_PeriphCLKInitTypeDef PeriphClkInitStruct = {0};
@@ -394,6 +398,7 @@ void HAL_UART_MspDeInit(UART_HandleTypeDef *huart) {
         /* USER CODE END USART2_MspDeInit 1 */
     }
 }
+#endif
 
 /* USER CODE BEGIN 1 */
 

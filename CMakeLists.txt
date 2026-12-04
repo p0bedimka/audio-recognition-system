@@ -18,11 +18,6 @@ project(audio-recognition-system C CXX ASM)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_C_STANDARD 11)
 
-add_definitions(
-        -DAPP_ENABLE_BUTTON=0
-        -DAPP_ENABLE_LOG=1
-)
-
 #Uncomment for hardware floating point
 add_compile_definitions(ARM_MATH_CM4;ARM_MATH_MATRIX_CHECK;ARM_MATH_ROUNDING)
 add_compile_options(-mfloat-abi=hard -mfpu=fpv4-sp-d16)
@@ -72,8 +67,6 @@ include_directories(
         USB_DEVICE/Target
 )
 
-add_definitions(-DDEBUG -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H743xx)
-
 file(GLOB_RECURSE SOURCES
         "App/*.*"
         "Core/*.*"
@@ -92,6 +85,15 @@ add_link_options(-mcpu=cortex-m7 -mthumb -mthumb-interwork)
 add_link_options(-T ${LINKER_SCRIPT})
 
 add_executable(${PROJECT_NAME}.elf ${SOURCES} ${LINKER_SCRIPT})
+
+target_compile_definitions(${PROJECT_NAME}.elf PRIVATE
+        APP_ENABLE_BUTTON=0
+        APP_ENABLE_LOG=0
+        DEBUG
+        USE_PWR_LDO_SUPPLY
+        USE_HAL_DRIVER
+        STM32H743xx
+)
 
 set(HEX_FILE ${PROJECT_BINARY_DIR}/${PROJECT_NAME}.hex)
 set(BIN_FILE ${PROJECT_BINARY_DIR}/${PROJECT_NAME}.bin)

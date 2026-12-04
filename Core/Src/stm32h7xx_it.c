@@ -20,6 +20,7 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include "stm32h7xx_it.h"
+#include "app_config.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 /* USER CODE END Includes */
@@ -58,8 +59,10 @@
 extern PCD_HandleTypeDef hpcd_USB_OTG_FS;
 extern DMA_HandleTypeDef hdma_dfsdm1_flt0;
 extern TIM_HandleTypeDef htim6;
+#if APP_ENABLE_LOG
 extern DMA_HandleTypeDef hdma_usart2_tx;
 extern UART_HandleTypeDef huart2;
+#endif
 
 /* USER CODE BEGIN EV */
 
@@ -192,6 +195,7 @@ void OTG_FS_IRQHandler(void) {
 }
 
 /* Обработчик DMA-передачи лога по USART2. */
+#if APP_ENABLE_LOG
 void DMA1_Stream1_IRQHandler(void) {
     HAL_DMA_IRQHandler(&hdma_usart2_tx);
 }
@@ -199,11 +203,14 @@ void DMA1_Stream1_IRQHandler(void) {
 void USART2_IRQHandler(void) {
     HAL_UART_IRQHandler(&huart2);
 }
+#endif
 
 /* Обработчик нажатия и отпускания кнопки PC13. */
+#if APP_ENABLE_BUTTON
 void EXTI15_10_IRQHandler(void) {
     HAL_GPIO_EXTI_IRQHandler(GPIO_PIN_13);
 }
+#endif
 
 /* USER CODE BEGIN 1 */
 
