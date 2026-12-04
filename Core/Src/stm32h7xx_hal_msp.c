@@ -27,6 +27,7 @@ extern DMA_HandleTypeDef hdma_dfsdm1_flt0;
 #if APP_ENABLE_LOG
 extern DMA_HandleTypeDef hdma_usart2_tx;
 #endif
+extern SPI_HandleTypeDef hspi4;
 
 /* Private typedef -----------------------------------------------------------*/
 /* USER CODE BEGIN TD */
@@ -78,6 +79,28 @@ void HAL_MspInit(void) {
     /* USER CODE BEGIN MspInit 1 */
 
     /* USER CODE END MspInit 1 */
+}
+
+void HAL_SPI_MspInit(SPI_HandleTypeDef *hspi) {
+    GPIO_InitTypeDef GPIO_InitStruct = {0};
+
+    if (hspi->Instance == SPI4) {
+        __HAL_RCC_SPI4_CLK_ENABLE();
+        __HAL_RCC_GPIOE_CLK_ENABLE();
+
+        GPIO_InitStruct.Pin = GPIO_PIN_12 | GPIO_PIN_14;
+        GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+        GPIO_InitStruct.Pull = GPIO_NOPULL;
+        GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
+        GPIO_InitStruct.Alternate = GPIO_AF5_SPI4;
+        HAL_GPIO_Init(GPIOE, &GPIO_InitStruct);
+    }
+}
+
+void HAL_TIM_PWM_MspInit(TIM_HandleTypeDef *htim) {
+    if (htim->Instance == TIM1) {
+        __HAL_RCC_TIM1_CLK_ENABLE();
+    }
 }
 
 /**

@@ -15,7 +15,16 @@ typedef struct {
     volatile uint8_t busy;
 } USB_MicStateTypeDef;
 
-__attribute__ ((section(".dtcm_bss"), aligned(32)))
+__attribute__ ((section
+(
+".dtcm_bss"
+)
+,
+aligned (
+32
+)
+)
+)
 static uint8_t mic_packet[34U];
 
 static USB_MicStateTypeDef mic_state;
@@ -41,62 +50,62 @@ enum {
 };
 
 static __ALIGN_BEGIN uint8_t mic_qualifier_descriptor[10U] __ALIGN_END = {
-    10U, USB_DESC_TYPE_DEVICE_QUALIFIER,
-    0x00U, 0x02U,
-    0x00U, 0x00U, 0x00U,
-    USB_MAX_EP0_SIZE,
-    1U,
-    0U
-};
+                                 10U, USB_DESC_TYPE_DEVICE_QUALIFIER,
+                                 0x00U, 0x02U,
+                                 0x00U, 0x00U, 0x00U,
+                                 USB_MAX_EP0_SIZE,
+                                 1U,
+                                 0U
+                             };
 
 static __ALIGN_BEGIN uint8_t mic_config_descriptor[MIC_CONFIG_DESC_SIZE] __ALIGN_END = {
-    9, USB_DESC_TYPE_CONFIGURATION, MIC_CONFIG_DESC_SIZE, 0, 2, 1, 0, 0x80, 50,
+                                 9, USB_DESC_TYPE_CONFIGURATION, MIC_CONFIG_DESC_SIZE, 0, 2, 1, 0, 0x80, 50,
 
-    9, USB_DESC_TYPE_INTERFACE, 0, 0, 0,
-    USB_DEVICE_CLASS_AUDIO, 0x01, 0x00, 0,
+                                 9, USB_DESC_TYPE_INTERFACE, 0, 0, 0,
+                                 USB_DEVICE_CLASS_AUDIO, 0x01, 0x00, 0,
 
-    9, AUDIO_INTERFACE_DESCRIPTOR_TYPE, 0x01, 0x00, 0x01,
-    0x27, 0, 1, 1,
+                                 9, AUDIO_INTERFACE_DESCRIPTOR_TYPE, 0x01, 0x00, 0x01,
+                                 0x27, 0, 1, 1,
 
-    12, AUDIO_INTERFACE_DESCRIPTOR_TYPE, 0x02, 1,
-    0x01, 0x02, 0x00, 1, 0, 0, 0, 0,
+                                 12, AUDIO_INTERFACE_DESCRIPTOR_TYPE, 0x02, 1,
+                                 0x01, 0x02, 0x00, 1, 0, 0, 0, 0,
 
-    9, AUDIO_INTERFACE_DESCRIPTOR_TYPE, 0x06, 2, 1, 1,
-    0x01, 0, 0,
+                                 9, AUDIO_INTERFACE_DESCRIPTOR_TYPE, 0x06, 2, 1, 1,
+                                 0x01, 0, 0,
 
-    9, AUDIO_INTERFACE_DESCRIPTOR_TYPE, 0x03, 3,
-    0x01, 1, 0, 2, 0,
+                                 9, AUDIO_INTERFACE_DESCRIPTOR_TYPE, 0x03, 3,
+                                 0x01, 1, 0, 2, 0,
 
-    9, USB_DESC_TYPE_INTERFACE, 1, 0, 0,
-    USB_DEVICE_CLASS_AUDIO, 0x02, 0x00, 0,
+                                 9, USB_DESC_TYPE_INTERFACE, 1, 0, 0,
+                                 USB_DEVICE_CLASS_AUDIO, 0x02, 0x00, 0,
 
-    9, USB_DESC_TYPE_INTERFACE, 1, 1, 1,
-    USB_DEVICE_CLASS_AUDIO, 0x02, 0x00, 0,
+                                 9, USB_DESC_TYPE_INTERFACE, 1, 1, 1,
+                                 USB_DEVICE_CLASS_AUDIO, 0x02, 0x00, 0,
 
-    7, AUDIO_INTERFACE_DESCRIPTOR_TYPE, 0x01, 3, 1,
-    0x01, 0x00,
+                                 7, AUDIO_INTERFACE_DESCRIPTOR_TYPE, 0x01, 3, 1,
+                                 0x01, 0x00,
 
-    11, AUDIO_INTERFACE_DESCRIPTOR_TYPE, 0x02, 0x01,
-    0x01, 0x02, 16, 1, 0x80, 0x3E, 0x00,
-    9, USB_DESC_TYPE_ENDPOINT, MIC_EP_IN, 0x09,
-    34, 0, 1, 0, 0,
-    7, AUDIO_ENDPOINT_DESCRIPTOR_TYPE, AUDIO_ENDPOINT_GENERAL, 0,
-    0, 0, 0
-};
+                                 11, AUDIO_INTERFACE_DESCRIPTOR_TYPE, 0x02, 0x01,
+                                 0x01, 0x02, 16, 1, 0x80, 0x3E, 0x00,
+                                 9, USB_DESC_TYPE_ENDPOINT, MIC_EP_IN, 0x09,
+                                 34, 0, 1, 0, 0,
+                                 7, AUDIO_ENDPOINT_DESCRIPTOR_TYPE, AUDIO_ENDPOINT_GENERAL, 0,
+                                 0, 0, 0
+                             };
 
 static uint8_t USBD_MIC_Init(USBD_HandleTypeDef *pdev, uint8_t cfgidx);
 static uint8_t USBD_MIC_DeInit(USBD_HandleTypeDef *pdev, uint8_t cfgidx);
-static uint8_t USBD_MIC_Setup(USBD_HandleTypeDef *pdev, USBD_SetupReqTypedef *req);
-static uint8_t USBD_MIC_EP0TxReady(USBD_HandleTypeDef *pdev);
-static uint8_t USBD_MIC_EP0RxReady(USBD_HandleTypeDef *pdev);
+static uint8_t USBD_MIC_Setup(USBD_HandleTypeDef * pdev, USBD_SetupReqTypedef * req);
+static uint8_t USBD_MIC_EP0TxReady(USBD_HandleTypeDef * pdev);
+static uint8_t USBD_MIC_EP0RxReady(USBD_HandleTypeDef * pdev);
 static uint8_t USBD_MIC_DataIn(USBD_HandleTypeDef *pdev, uint8_t epnum);
 static uint8_t USBD_MIC_DataOut(USBD_HandleTypeDef *pdev, uint8_t epnum);
-static uint8_t USBD_MIC_SOF(USBD_HandleTypeDef *pdev);
+static uint8_t USBD_MIC_SOF(USBD_HandleTypeDef * pdev);
 static uint8_t USBD_MIC_IsoInIncomplete(USBD_HandleTypeDef *pdev, uint8_t epnum);
 static uint8_t USBD_MIC_IsoOutIncomplete(USBD_HandleTypeDef *pdev, uint8_t epnum);
-static uint8_t *USBD_MIC_GetCfgDesc(uint16_t *length);
-static uint8_t *USBD_MIC_GetQualifierDesc(uint16_t *length);
-static uint8_t USBD_MIC_TransmitNext(USBD_HandleTypeDef *pdev);
+static uint8_t *USBD_MIC_GetCfgDesc(uint16_t * length);
+static uint8_t *USBD_MIC_GetQualifierDesc(uint16_t * length);
+static uint8_t USBD_MIC_TransmitNext(USBD_HandleTypeDef * pdev);
 
 USBD_ClassTypeDef USBD_MIC = {
     USBD_MIC_Init,

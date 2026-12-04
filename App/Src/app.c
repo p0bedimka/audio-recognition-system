@@ -2,6 +2,7 @@
 // Created by Pobed on 26.11.2026.
 //
 #include "app.h"
+#include "display.h"
 #include "audio_if.h"
 #include "audio_task.h"
 #include "pcm_bus.h"
@@ -58,6 +59,9 @@ static const osThreadAttr_t logTaskAttributes = {
 #endif
 
 void App_Init(void) {
+    if (Display_ShowLogo() != 0) {
+        Error_Handler();
+    }
     PcmBus_Init();
     AudioIf_Init();
 #if APP_ENABLE_LOG

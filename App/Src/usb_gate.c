@@ -3,7 +3,16 @@
 #include "pcm_bus.h"
 #include "cmsis_os2.h"
 
-__attribute__ ((section(".dtcm_bss"), aligned(32)))
+__attribute__ ((section
+(
+".dtcm_bss"
+)
+,
+aligned (
+32
+)
+)
+)
 static int16_t gate_samples[APP_USB_MAX_FRAME_SAMPLES];
 
 static uint32_t consumer;

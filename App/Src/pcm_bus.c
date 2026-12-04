@@ -3,7 +3,16 @@
 #include <stddef.h>
 
 /* PCM-ring расположен в DTCM и не использует динамические буферы. */
-__attribute__ ((section(".dtcm_bss"), aligned(4)))
+__attribute__ ((section
+(
+".dtcm_bss"
+)
+,
+aligned (
+4
+)
+)
+)
 static int16_t pcm_ring[APP_PCM_RING_SAMPLES];
 
 static uint64_t pcm_write_position;

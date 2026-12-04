@@ -61,6 +61,12 @@ void Error_Handler(void);
 #define LED_BLUE_Pin GPIO_PIN_3
 #define LED_BLUE_GPIO_Port GPIOE
 #define LED_BLUE LED_BLUE_GPIO_Port, LED_BLUE_Pin
+#define LCD_CS_Pin GPIO_PIN_11
+#define LCD_CS_GPIO_Port GPIOE
+#define LCD_WR_RS_Pin GPIO_PIN_13
+#define LCD_WR_RS_GPIO_Port GPIOE
+#define LCD_PWM_Pin GPIO_PIN_10
+#define LCD_PWM_GPIO_Port GPIOE
 
 /* USER CODE BEGIN Private defines */
 

@@ -14,7 +14,7 @@
 extern UART_HandleTypeDef huart2;
 
 /* Лог-ring находится в D2 и передаётся DMA USART2. */
-__attribute__ ((section(".dma_d2"), aligned(32)))
+__attribute__ ((section(".dma_d2"), aligned (32)))
 static uint8_t log_ring[APP_LOG_RING_SIZE];
 
 static StaticSemaphore_t log_mutex_control;
@@ -190,7 +190,7 @@ void Log_Write(const char *text) {
             ++log_dropped;
             break;
         }
-        log_ring[log_head] = (uint8_t)*p;
+        log_ring[log_head] = (uint8_t) * p;
         log_head = next;
     }
 

@@ -9,7 +9,16 @@
 extern DFSDM_Filter_HandleTypeDef hdfsdm1_filter0;
 extern DMA_HandleTypeDef hdma_dfsdm1_flt0;
 
-__attribute__ ((section(".dma_d2"), aligned (32)))
+__attribute__ ((section
+(
+".dma_d2"
+)
+,
+aligned (
+32
+)
+)
+)
 static int32_t dfsdm_buffer[APP_DMA_BLOCK_WORDS];
 
 static osMessageQueueId_t block_queue;

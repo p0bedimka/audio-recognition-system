@@ -18,23 +18,23 @@
   */
 
 /* Includes ------------------------------------------------------------------*/
-#include "st7735_reg.h"
+#include "../Inc/st7735_reg.h"
 
 /** @addtogroup BSP
   * @{
-  */ 
+  */
 
 /** @addtogroup Components
   * @{
-  */ 
-  
+  */
+
 /** @addtogroup ST7735_REG
   * @{
   */
- 
+
 /** @addtogroup ST7735_REG_Exported_Functions
   * @{
-  */   
+  */
 
 /**
   * @brief  Read ST7735 register
@@ -43,9 +43,8 @@
   * @param  pdata data to read from the register
   * @retval Component status
   */
-int32_t st7735_read_reg(st7735_ctx_t *ctx, uint8_t reg, uint8_t *pdata)
-{
-  return ctx->ReadReg(ctx->handle, reg, pdata);
+int32_t st7735_read_reg(st7735_ctx_t *ctx, uint8_t reg, uint8_t *pdata) {
+    return ctx->ReadReg(ctx->handle, reg, pdata);
 }
 
 /**
@@ -56,9 +55,8 @@ int32_t st7735_read_reg(st7735_ctx_t *ctx, uint8_t reg, uint8_t *pdata)
   * @param  length length of data to write to the register
   * @retval Component status
   */
-int32_t st7735_write_reg(st7735_ctx_t *ctx, uint8_t reg, uint8_t *pdata, uint32_t length)
-{
-  return ctx->WriteReg(ctx->handle, reg, pdata, length);
+int32_t st7735_write_reg(st7735_ctx_t *ctx, uint8_t reg, uint8_t *pdata, uint32_t length) {
+    return ctx->WriteReg(ctx->handle, reg, pdata, length);
 }
 
 /**
@@ -68,9 +66,8 @@ int32_t st7735_write_reg(st7735_ctx_t *ctx, uint8_t reg, uint8_t *pdata, uint32_
   * @param  length length of data to write
   * @retval Component status
   */
-int32_t st7735_send_data(st7735_ctx_t *ctx, uint8_t *pdata, uint32_t length)
-{
-  return ctx->SendData(ctx->handle, pdata, length);
+int32_t st7735_send_data(st7735_ctx_t *ctx, uint8_t *pdata, uint32_t length) {
+    return ctx->SendData(ctx->handle, pdata, length);
 }
 
 /**
@@ -80,25 +77,24 @@ int32_t st7735_send_data(st7735_ctx_t *ctx, uint8_t *pdata, uint32_t length)
   * @param  length length of data to read
   * @retval Component status
   */
-int32_t st7735_recv_data(st7735_ctx_t *ctx, uint8_t *pdata, uint32_t length)
-{
-  return ctx->RecvData(ctx->handle, pdata, length);
+int32_t st7735_recv_data(st7735_ctx_t *ctx, uint8_t *pdata, uint32_t length) {
+    return ctx->RecvData(ctx->handle, pdata, length);
 }
 
 /**
   * @}
-  */ 
-
-/**
-  * @}
-  */ 
-  
-/**
-  * @}
-  */ 
+  */
 
 /**
   * @}
   */
-  
+
+/**
+  * @}
+  */
+
+/**
+  * @}
+  */
+
 /************************ (C) COPYRIGHT STMicroelectronics *****END OF FILE****/
